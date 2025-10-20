@@ -81,23 +81,27 @@ class _TimerHomePageState extends State<TimerHomePage> {
       views: [
         ViewEntry(
           view: _collapsedView,
-          config: const ViewConfig(
+          config: ViewConfig(
             size: Size(300, 120),
             position: WindowPosition.topLeft,
             padding: EdgeInsets.all(20),
             margin: EdgeInsets.only(top: 20),
             alwaysOnTop: true,
+            resizable: true,
             shadow: WindowShadow.none,
             animationConfig: AnimationConfig.fast(),
           ),
         ),
         ViewEntry(
           view: _expandedView,
-          config: const ViewConfig(
+          config: ViewConfig(
             size: Size(450, 700),
             position: WindowPosition.centerLeft,
             padding: EdgeInsets.all(30),
             alwaysOnTop: false,
+            resizable: true,
+            minWindowSize: Size(300, 400),
+            maxWindowSize: Size(900, 1400),
             shadow: WindowShadow.none,
             animationConfig: AnimationConfig.fast(),
           ),
