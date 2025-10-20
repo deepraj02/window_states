@@ -1,16 +1,27 @@
+## [0.1.3](https://github.com/yourusername/window_states/releases/tag/v0.1.3) - 2025-10-21
+
+Feature release introduces a way to configure window resize constraints for your application.
+
+### Added
+
+- **Window Resize Constraints**: Introduced `minWindowSize` and `maxWindowSize` of type **Size?** optional parameters in **ViewConfig** to define the minimum and maximum size a window can be resized to.
+- Defaults to `size` value of **ViewConfig** or **Size(800, 600)** (default window sizesize).
 
 ## [0.1.2](https://github.com/yourusername/window_states/releases/tag/v0.1.2) - 2025-10-11
-This release introduces automatic window initialization capabilities, platform-specific window management, and eliminates the need for manual `**windowManager**` boilerplate code and introduces optional parameter `enabledPlatform` on `**TransitionManager**` to have better control for building platform specific behaviour.
+
+This release introduces automatic window initialization capabilities, platform-specific window management, and eliminates the need for manual `windowManager` boilerplate code and introduces optional parameter `enabledPlatform` on **TransitionManager** to have better control for building platform specific behaviour.
 
 ### Changes
-- `**WindowInitializerConfig**`, `**WindowStatesInitializer**` - Configuration class for window initialization.
-- Added: `**DesktopPlatform**` enum
-    - `**Values**`: windows, macos, linux
-    - `**isCurrent**` getter
-    - `**isAnyOf()**`() static method
-    - `**Predefined**` combinations: `all`, `windowsAndLinux`, `unixLike`
+
+- **WindowInitializerConfig**, **WindowStatesInitializer** - Configuration class for window initialization.
+- Added: **DesktopPlatform** enum
+    - `Values`: windows, macos, linux
+    - `isCurrent` getter
+    - `isAnyOf()` static method
+    - **Predefined** combinations: `all`, `windowsAndLinux`, `unixLike`
 
 **Before**
+
 ```dart
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
     await windowManager.ensureInitialized();
@@ -67,21 +78,23 @@ return TransitionManager(
       enabledPlatforms: DesktopPlatform.unixLike,
     );
 ```
-**Auto applies the config for defined platform**
 
+**Auto applies the config for defined platform**
 
 ## [0.1.1](https://github.com/yourusername/window_states/releases/tag/v0.1.1) - 2025-10-08
 
 ### Fixes
+
 - **Window Transitions**: Fixed animations to start from the window's actual current position rather than its configured position. This creates smoother transitions when the window has been manually moved before switching states.
-
-
 
 ## [0.1.0](https://github.com/yourusername/window_states/releases/tag/v0.1.0) - 2025-10-08
 
 ### 🎉 Initial Release
+
 Window States brings declarative, animated window state management to Flutter desktop applications. Transform your desktop app with smooth window transitions between different layouts, sizes, and positions.
+
 ### ✨ Added
+
 #### Core Features
 
 - **Declarative Window State Management** - Define window configurations as navigable states using `ViewConfig` and `ViewEntry`
