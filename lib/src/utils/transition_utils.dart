@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 typedef CustomPositionCalculator =
@@ -96,7 +95,13 @@ class ViewConfig {
 
   final AnimationConfig? animationConfig;
 
-  const ViewConfig({
+  /// Set minimum size for the window
+  final Size? minWindowSize;
+
+  /// Set maximum size for the window
+  final Size? maxWindowSize;
+
+  ViewConfig({
     required this.size,
     this.position = WindowPosition.center,
     this.offset = Offset.zero,
@@ -107,7 +112,33 @@ class ViewConfig {
     this.alwaysOnTop = false,
     this.shadow = const _DefaultShadow(),
     this.animationConfig,
-  });
+    this.minWindowSize,
+    this.maxWindowSize,
+  }) : assert(
+         minWindowSize == null ||
+             (size.width >= minWindowSize.width &&
+                 size.height >= minWindowSize.height),
+         'ViewConfig: size (${size.width}x${size.height}) must be greater than or equal to minWindowSize (${minWindowSize.width}x${minWindowSize.height})',
+       ),
+       assert(
+         maxWindowSize == null ||
+             (size.width <= maxWindowSize.width &&
+                 size.height <= maxWindowSize.height),
+         'ViewConfig: size (${size.width}x${size.height}) must be less than or equal to maxWindowSize (${maxWindowSize.width}x${maxWindowSize.height})',
+       ),
+       assert(
+         minWindowSize == null ||
+             maxWindowSize == null ||
+             (minWindowSize.width <= maxWindowSize.width &&
+                 minWindowSize.height <= maxWindowSize.height),
+         'ViewConfig: minWindowSize (${minWindowSize.width}x${minWindowSize.height}) must be less than or equal to maxWindowSize (${maxWindowSize.width}x${maxWindowSize.height})',
+       );
+
+  /// Get effective minimum size (defaults to size if not specified)
+  Size getEffectiveMinWindowSize() => minWindowSize ?? size;
+
+  /// Get effective maximum size (defaults to size if not specified)
+  Size getEffectiveMaxWindowSize() => maxWindowSize ?? size;
 
   /// Calculate position with proper padding/margin handling
   /// Padding creates equal spacing on all sides within the screen bounds
@@ -208,6 +239,8 @@ class ViewConfig {
     bool? alwaysOnTop,
     WindowShadow? shadow,
     AnimationConfig? animationConfig,
+    Size? minimumSize,
+    Size? maximumSize,
   }) {
     return ViewConfig(
       size: size ?? this.size,
@@ -221,6 +254,8 @@ class ViewConfig {
       alwaysOnTop: alwaysOnTop ?? this.alwaysOnTop,
       shadow: shadow ?? this.shadow,
       animationConfig: animationConfig ?? this.animationConfig,
+      minWindowSize: minimumSize ?? this.minWindowSize,
+      maxWindowSize: maximumSize ?? this.maxWindowSize,
     );
   }
 }

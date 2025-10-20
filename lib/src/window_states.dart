@@ -112,6 +112,9 @@ class TransitionService {
     required bool resizable,
     required bool alwaysOnTop,
     required WindowShadow shadow,
+    required Size minWindowSize,
+    required Size maxWindowSize,
+
   }) async {
     if (!isDesktop) return;
 
@@ -121,7 +124,23 @@ class TransitionService {
       windowManager.setResizable(resizable),
       windowManager.setAlwaysOnTop(alwaysOnTop),
       windowManager.setHasShadow(shadow.isEnabled),
+      resizable 
+              ? windowManager.setMinimumSize(minWindowSize)
+              : windowManager.setMinimumSize(size),
+          resizable
+              ? windowManager.setMaximumSize(maxWindowSize)
+              : windowManager.setMaximumSize(size),
     ]);
+    
+    /// Apply minimum and maximum size constraints to the window
+    /// This method sets the size constraints using window_manager
+    /// 
+    // if (minimumSize != null) {
+    //   await windowManager.setMinimumSize(minimumSize);
+    // }
+    // if (maximumSize != null) {
+    //   await windowManager.setMaximumSize(maximumSize);
+    // }
   }
 
   Future<Offset?> getCurrentWindowPosition() async {
@@ -325,6 +344,8 @@ class _TransitionManagerState extends State<TransitionManager>
           resizable: initialConfig.resizable,
           alwaysOnTop: initialConfig.alwaysOnTop,
           shadow: initialConfig.shadow,
+          minWindowSize: initialConfig.minWindowSize?? initialSize,
+          maxWindowSize: initialConfig.maxWindowSize ?? initialSize,
         );
 
         await windowManager.show();
@@ -405,6 +426,8 @@ class _TransitionManagerState extends State<TransitionManager>
         resizable: targetConfig.resizable,
         alwaysOnTop: targetConfig.alwaysOnTop,
         shadow: targetConfig.shadow,
+        maxWindowSize: targetConfig.maxWindowSize ?? toSize,
+        minWindowSize: targetConfig.minWindowSize ?? toSize,
       );
     } catch (e) {
       debugPrint('Error during transition: $e');
